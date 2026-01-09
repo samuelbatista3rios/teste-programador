@@ -1,0 +1,16 @@
+Cliente -> API: solicita cancelamento
+API -> Order Service: valida
+Order -> Payment: solicita estorno
+Payment -> Banco: estorna
+Banco -> Payment: ok
+
+Payment -> Broker: evento REFUND_OK
+Order <- evento
+
+Order -> Broker: evento ORDER_CANCELLED
+Estoque <- evento
+Entrega <- evento
+
+Se falhar:
+- dispara evento compensatório
+- reverte ações (saga)

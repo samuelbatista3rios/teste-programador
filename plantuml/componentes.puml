@@ -1,0 +1,30 @@
+@startuml
+package "Frontend" {
+  [React]
+  [Redux Toolkit]
+  [Apollo Client]
+}
+
+package "Backend" {
+  [NestJS GraphQL]
+  [Redis]
+  [PostgreSQL]
+  [RabbitMQ]
+}
+
+package "Infra" {
+  [Kubernetes]
+}
+
+[React] --> [Redux Toolkit]
+[React] --> [Apollo Client]
+[Apollo Client] --> [NestJS GraphQL]
+
+[NestJS GraphQL] --> [PostgreSQL]
+[NestJS GraphQL] --> [Redis]
+[NestJS GraphQL] --> [RabbitMQ]
+
+[Kubernetes] --> [NestJS GraphQL]
+[Kubernetes] --> [RabbitMQ]
+
+@enduml

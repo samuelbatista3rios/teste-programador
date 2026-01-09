@@ -1,0 +1,6 @@
+apiVersion: demo.com/v1
+kind: PaymentJob
+metadata:
+  name: pagamento-teste
+spec:
+  amount: 150
